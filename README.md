@@ -1,41 +1,43 @@
 # 🐸 Rotina Priorizada
 
-Organizador de tarefas baseado no método **"Comece pelo Mais Difícil"** (*Eat That Frog!*) de Brian Tracy.
+Organizador de tarefas baseado em **"Comece pelo Mais Difícil"** (*Eat That Frog!*) de Brian Tracy. Reset diário automático, priorização ABCDE, gemas, streak, sapo customizável (40 itens), histórico de 30 dias, importação do Google Agenda. PWA instalável em qualquer celular ou desktop.
 
-A ideia central é simples: identifique a tarefa mais difícil e mais importante do dia — o "sapo" — e faça ela **antes de qualquer outra coisa**. Antes de checar e-mail, abrir rede social, responder mensagem. Coma o sapo primeiro.
+## Como instalar
 
-## 🚀 Como usar
-
-**No navegador (qualquer dispositivo):** abra `https://seu-usuario.github.io/rotina/` e use direto. Não precisa cadastro, não precisa instalar nada. *(Troque pelo seu link após publicar no GitHub Pages.)*
-
-**Como app instalado** (recomendado):
-
-- **Android (Chrome)** — abra o link, vai aparecer o botão "📲 Instalar app" no topo. Toque e confirme. O ícone do sapinho fica na tela inicial e abre em tela cheia, como qualquer app.
-- **iPhone (Safari)** — abra o link, toque no botão Compartilhar (□↑) → "Adicionar à Tela de Início". Ícone do sapinho na home, abre em tela cheia.
-- **Desktop (Chrome / Edge / Brave)** — abra o link, clique no ícone de instalar na barra de endereço (ou menu → "Instalar Rotina Priorizada"). Vira um app no menu Iniciar / Launchpad.
+- **Android (Chrome):** abra o link, toque em "📲 Instalar app". Vira app na tela inicial.
+- **iPhone (Safari):** Compartilhar (□↑) → "Adicionar à Tela de Início".
+- **Desktop (Chrome/Edge):** ícone de instalar na barra de endereço.
 
 Funciona offline depois da primeira visita.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-- **Reset diário automático** — toda manhã, ao abrir, suas tarefas são apagadas. Cada dia é uma nova escolha.
-- **Hábitos recorrentes (🔁)** — marque tarefas que se repetem todo dia (exercício, leitura) e elas sobrevivem ao reset.
-- **Priorização ABCDE** — cada tarefa tem uma faixa de prioridade clara (de A-1 "sapo" até D "delegar").
-- **Banner do sapo** — destaca em vermelho a tarefa mais importante pendente, pra você não esquecer qual é o foco.
-- **Categorias customizáveis** — separe por trabalho, pessoal, projetos, ou o que fizer sentido pra você.
-- **Funciona offline** — depois de carregada, não precisa de internet.
-- **PWA (Progressive Web App)** — instalável no celular e no desktop, com ícone próprio.
-- **Mobile-friendly** — usa bem em celular também.
+- Reset diário automático — toda manhã, lista limpa
+- Tarefas recorrentes 🔁 sobrevivem ao reset
+- Priorização ABCDE com banner do "sapo" do dia
+- Gemas 💎 — cada tarefa concluída dá 1 gema
+- Roleta 🎰 — 10 gemas = 1 giro (1x por dia), 40 itens pra coletar
+- Streak 🔥 — bônus aos 3, 7, 14 e 21 dias (Faixa Habit Master)
+- Histórico 📅 — snapshots de 30 dias com filtros (ontem / 7 / 30 dias)
+- Importação Google Agenda 📥 — sobe um .ics e converte compromissos em tarefas
+- Sapo customizável — cor, textura, chapéu, óculos, acessório
 
-## 📚 O método ABCDE
+## Estrutura do projeto
 
-Toda tarefa entra em uma destas faixas:
+```
+index.html          — estrutura HTML
+rotina.css          — todos os estilos
+frog-items.js       — banco de 40 itens + render do sapo SVG
+rotina.js           — lógica principal (estado, tarefas, gamificação, histórico, ICS)
+sw.js               — service worker (offline + cache)
+manifest.json       — metadados PWA
+icon.svg + ícones   — sapo nas resoluções de Android, iOS, favicon
+```
 
-| Prioridade | Significado |
-|---|---|
-| **A-1** 🐸 | O sapo. A mais difícil e importante. Faça primeiro. |
-| **A-2** | Crítica. Consequência séria se não fizer. |
-| **A-3** | Importante. Não tão urgente, mas relevante. |
-| **B** | Deveria fazer. Consequência menor. |
-| **C** | Seria bom. Sem impacto real. |
-| **D** | Delegar. Al
+## Privacidade
+
+Todos os dados ficam no localStorage do navegador. Nada vai pra servidor.
+
+## Licença
+
+MIT.

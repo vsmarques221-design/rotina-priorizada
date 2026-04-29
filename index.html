@@ -2,173 +2,72 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rotina Priorizada — Comece pelo Mais Difícil</title>
-  <meta name="description" content="Organizador de tarefas baseado no método 'Comece pelo Mais Difícil' (Eat That Frog!) de Brian Tracy. Reset diário automático, priorização ABCDE, hábitos recorrentes.">
-
-  <!-- PWA -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🐸 Rotina Priorizada — Comece pelo Mais Difícil</title>
+  <meta name="description" content="Organizador de tarefas com método 'Comece pelo Mais Difícil' (Eat That Frog!), reset diário, gemas, streak, sapo customizável, histórico e import de Google Agenda.">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0a0a0a">
-
-  <!-- Ícones -->
+  <meta name="theme-color" content="#0a1410">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="icon-180.png">
-
-  <!-- iOS standalone -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Rotina">
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #e8e8e8; padding: 24px; line-height: 1.5; min-height: 100vh; }
-    .container { max-width: 1100px; margin: 0 auto; }
-    header { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-    h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
-    .subtitle { color: #888; font-size: 14px; text-transform: capitalize; }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    button { font-family: inherit; cursor: pointer; transition: all 0.15s; }
-    .btn-primary { background: #16a34a; border: 1px solid #16a34a; color: white; padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }
-    .btn-primary:hover { background: #15803d; border-color: #15803d; }
-    .btn-secondary { background: #1a1a1a; border: 1px solid #333; color: #e8e8e8; padding: 10px 14px; border-radius: 6px; font-size: 13px; }
-    .btn-secondary:hover { background: #262626; border-color: #555; }
-    .btn-danger { background: transparent; border: 1px solid #444; color: #aaa; padding: 8px 14px; border-radius: 6px; font-size: 13px; }
-    .btn-danger:hover { border-color: #dc2626; color: #dc2626; }
-    .sapo-banner { background: linear-gradient(135deg, #4a1810, #6b2316); border: 1px solid #8b3a2c; border-radius: 12px; padding: 18px 22px; margin: 20px 0 24px; display: flex; align-items: center; gap: 16px; }
-    .sapo-banner.next { background: linear-gradient(135deg, #1a3a1a, #1f4d1f); border-color: #3a6b3a; }
-    .sapo-banner.done { background: linear-gradient(135deg, #0f2e1a, #15402a); border-color: #2a5d3a; }
-    .sapo-emoji { font-size: 36px; }
-    .sapo-title { font-size: 11px; text-transform: uppercase; color: #ffaa88; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 4px; }
-    .sapo-banner.next .sapo-title, .sapo-banner.done .sapo-title { color: #88ddaa; }
-    .sapo-text { font-size: 18px; font-weight: 600; }
-    .sapo-context { font-size: 13px; color: #ddc6bd; margin-top: 4px; line-height: 1.4; }
-    .sapo-banner.next .sapo-context, .sapo-banner.done .sapo-context { color: #bdd6c8; }
-    .reset-notice { background: #0d1f15; border: 1px solid #1f4a30; color: #86efac; padding: 10px 14px; border-radius: 6px; font-size: 12px; margin-bottom: 16px; line-height: 1.5; }
-    .reset-notice strong { color: #4ade80; }
-    .help-block { background: #0f1420; border: 1px solid #1e2a44; border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
-    .help-header { padding: 12px 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; font-size: 13px; color: #93c5fd; font-weight: 600; }
-    .help-header:hover { background: #131a2c; }
-    .help-arrow { transition: transform 0.2s; font-size: 11px; }
-    .help-block.open .help-arrow { transform: rotate(180deg); }
-    .help-content { display: none; padding: 4px 18px 18px; font-size: 13px; color: #c5d4ed; line-height: 1.7; }
-    .help-block.open .help-content { display: block; }
-    .help-content h4 { font-size: 12px; text-transform: uppercase; color: #93c5fd; letter-spacing: 1px; margin: 12px 0 6px; }
-    .help-content code { background: #1a2336; padding: 2px 6px; border-radius: 3px; font-size: 12px; color: #fbbf24; }
-    .progress-section { background: #161616; border: 1px solid #262626; border-radius: 8px; padding: 14px 16px; margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
-    .progress-bar { flex: 1; background: #262626; border-radius: 4px; height: 8px; overflow: hidden; }
-    .progress-fill { background: linear-gradient(90deg, #4ade80, #22c55e); height: 100%; transition: width 0.3s; }
-    .progress-text { font-size: 13px; color: #aaa; min-width: 110px; text-align: right; font-variant-numeric: tabular-nums; }
-    .section { margin-bottom: 28px; }
-    .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: #888; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #262626; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .section-title strong { color: #e8e8e8; font-weight: 700; }
-    .section-title .badge { background: #1a1a1a; color: #888; padding: 2px 8px; border-radius: 4px; font-size: 10px; letter-spacing: 0.5px; text-transform: none; font-weight: 500; }
-    .section-edit { background: transparent; border: none; color: #555; cursor: pointer; padding: 2px 6px; font-size: 12px; border-radius: 4px; margin-left: auto; }
-    .section-edit:hover { color: #4ade80; background: #1a1a1a; }
-    table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
-    tr.task-row { background: #161616; transition: background 0.2s; cursor: default; }
-    tr.task-row:hover { background: #1a1a1a; }
-    tr.task-row.completed { opacity: 0.5; }
-    tr.task-row.completed .task-name { text-decoration: line-through; }
-    td { padding: 14px 16px; border-top: 1px solid #262626; border-bottom: 1px solid #262626; vertical-align: middle; }
-    td:first-child { border-left: 1px solid #262626; border-top-left-radius: 8px; border-bottom-left-radius: 8px; width: 60px; text-align: center; }
-    td:last-child { border-right: 1px solid #262626; border-top-right-radius: 8px; border-bottom-right-radius: 8px; width: 130px; text-align: right; padding-right: 14px; }
-    .priority-badge { display: inline-block; padding: 4px 9px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; min-width: 38px; text-align: center; }
-    .priority-A1 { background: #7f1d1d; color: #fecaca; }
-    .priority-A2 { background: #92400e; color: #fed7aa; }
-    .priority-A3 { background: #92400e; color: #fed7aa; }
-    .priority-B { background: #1e3a8a; color: #bfdbfe; }
-    .priority-C { background: #374151; color: #d1d5db; }
-    .priority-D { background: #4c1d95; color: #ddd6fe; }
-    .task-name { font-weight: 500; font-size: 15px; }
-    .repeat-badge { display: inline-block; font-size: 10px; color: #4ade80; margin-left: 6px; vertical-align: middle; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; }
-    .task-context { font-size: 12px; color: #888; margin-top: 4px; line-height: 1.4; }
-    .checkbox { width: 26px; height: 26px; border: 2px solid #444; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; background: #0a0a0a; user-select: none; vertical-align: middle; }
-    .checkbox:hover { border-color: #4ade80; }
-    .checkbox.checked { background: #22c55e; border-color: #22c55e; }
-    .checkbox.checked::after { content: '\2713'; color: white; font-weight: bold; font-size: 16px; }
-    .icon-btn { background: transparent; border: none; color: #555; cursor: pointer; padding: 6px; font-size: 16px; line-height: 1; vertical-align: middle; margin-left: 4px; border-radius: 4px; transition: color 0.15s, background 0.15s; }
-    .icon-btn:hover { color: #4ade80; background: #1a1a1a; }
-    .icon-btn.repeat-on { color: #4ade80; background: #14321f; }
-    .icon-btn.repeat-on:hover { color: #86efac; background: #1c4a2c; }
-    .empty-section { padding: 24px; text-align: center; color: #555; font-size: 13px; background: #0d0d0d; border: 1px dashed #262626; border-radius: 8px; }
-    .footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid #262626; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .quote { flex: 1; padding: 12px 16px; background: #0d0d0d; border-left: 3px solid #4ade80; font-style: italic; color: #aaa; font-size: 13px; min-width: 280px; }
-    .footer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .credit { text-align: center; color: #555; font-size: 11px; margin-top: 24px; padding-top: 16px; border-top: 1px solid #1a1a1a; }
-    .credit a { color: #777; text-decoration: none; }
-    .credit a:hover { color: #4ade80; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
-    .modal-overlay.open { display: flex; }
-    .modal { background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
-    .modal h2 { font-size: 20px; margin-bottom: 18px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 6px; font-weight: 600; }
-    .field input, .field select, .field textarea { width: 100%; background: #0d0d0d; border: 1px solid #2a2a2a; color: #e8e8e8; padding: 10px 12px; border-radius: 6px; font-size: 14px; font-family: inherit; }
-    .field textarea { resize: vertical; min-height: 60px; }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #4ade80; }
-    .field-hint { font-size: 11px; color: #666; margin-top: 4px; }
-    .checkbox-field { display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 6px; cursor: pointer; user-select: none; }
-    .checkbox-field input { width: auto; margin: 2px 0 0 0; cursor: pointer; flex-shrink: 0; }
-    .checkbox-field-text { font-size: 14px; color: #e8e8e8; }
-    .checkbox-field-text small { display: block; font-size: 11px; color: #666; margin-top: 2px; line-height: 1.4; }
-    .link-btn { background: transparent; border: none; color: #4ade80; cursor: pointer; font-size: 12px; margin-top: 6px; padding: 0; font-family: inherit; }
-    .link-btn:hover { text-decoration: underline; }
-    .modal-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #262626; }
-    @media (max-width: 600px) {
-      body { padding: 16px; }
-      h1 { font-size: 22px; }
-      .sapo-banner { flex-direction: column; align-items: flex-start; }
-      td { padding: 10px 12px; }
-      .task-name { font-size: 14px; }
-      td:last-child { width: 100px; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rotina.css">
 </head>
 <body>
+  <div class="fireflies" id="fireflies"></div>
   <div class="container">
     <header>
-      <div>
-        <h1>🐸 Rotina Priorizada</h1>
-        <div class="subtitle" id="dateDisplay"></div>
+      <div class="brand">
+        <div class="avatar-wrap" id="avatarWrap" onclick="openCollection()" title="Sua coleção"></div>
+        <div>
+          <h1>🐸 Rotina Priorizada</h1>
+          <div class="subtitle" id="dateDisplay"></div>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill gems" onclick="openCollection()" title="Gemas">
+          <span class="stat-icon">💎</span><span id="gemsCount">0</span>
+        </div>
+        <div class="stat-pill streak" id="streakPill" onclick="showStreakInfo()" title="Streak">
+          <span class="stat-icon">🔥</span><span id="streakCount">0</span>
+        </div>
       </div>
       <div class="header-actions">
-        <button class="btn-primary" onclick="openAddTask()">+ Nova tarefa</button>
-        <button class="btn-secondary" onclick="resetDay()">Resetar checks</button>
-        <button class="btn-secondary" id="installBtn" onclick="installApp()" style="display:none">📲 Instalar app</button>
+        <button class="btn-primary" onclick="openAddTask()">+ Tarefa</button>
+        <button class="btn-secondary" onclick="openHistory()" title="Histórico de tarefas">📅 Histórico</button>
+        <button class="btn-secondary" onclick="openCalendarImport()" title="Importar Google Agenda">📥 Agenda</button>
+        <button class="btn-secondary" onclick="resetDay()">Resetar</button>
+        <button class="btn-secondary" id="installBtn" onclick="installApp()" style="display:none">📲 Instalar</button>
       </div>
     </header>
 
     <div class="help-block" id="helpBlock">
       <div class="help-header" onclick="toggleHelp()">
-        <span>📚 Como funciona — método "Comece pelo Mais Difícil" (Brian Tracy)</span>
+        <span>📚 Como funciona — Eat That Frog! + sapo customizável</span>
         <span class="help-arrow">▾</span>
       </div>
       <div class="help-content">
-        <p>Esta rotina é baseada no livro <em>Eat That Frog!</em> de Brian Tracy. A ideia central: <strong>identifique a tarefa mais difícil e mais importante do dia (o "sapo") e faça ela ANTES de qualquer outra coisa</strong>. Não checa e-mail, não abre rede social, não responde mensagem — come o sapo primeiro.</p>
-
-        <h4>O método ABCDE de priorização</h4>
-        <p>Toda tarefa entra em uma destas faixas:</p>
-        <p>• <code>A-1</code> — O sapo. A mais difícil e importante. Faça primeiro.<br>
-        • <code>A-2</code> — Crítica. Consequência séria se não fizer.<br>
-        • <code>A-3</code> — Importante. Não tão urgente, mas relevante.<br>
-        • <code>B</code> — Deveria fazer. Consequência menor.<br>
-        • <code>C</code> — Seria bom. Sem impacto real.<br>
-        • <code>D</code> — Delegar. Alguém pode fazer no seu lugar.</p>
-
-        <h4>Reset diário automático</h4>
-        <p>Toda manhã, ao abrir esta página em um novo dia, <strong>todas as tarefas são apagadas</strong> e você começa o dia decidindo o que importa HOJE. Cada manhã é uma nova escolha.</p>
-
-        <h4>Hábitos recorrentes (🔁)</h4>
-        <p>Tarefas que se repetem todo dia (exercício, leitura, estudo) podem ser marcadas com o botão 🔁 — elas <strong>sobrevivem ao reset diário</strong> e voltam todo dia com o check zerado.</p>
-
+        <p>Esta rotina é baseada no livro <em>Eat That Frog!</em> de Brian Tracy. <strong>Identifique a tarefa mais difícil e mais importante do dia (o "sapo") e faça ela ANTES de qualquer outra coisa</strong>.</p>
+        <h4>Método ABCDE</h4>
+        <p>Cada tarefa entra em uma faixa: <code>A-1</code> sapo · <code>A-2</code> crítica · <code>A-3</code> importante · <code>B</code> deveria · <code>C</code> seria bom · <code>D</code> delegar.</p>
+        <h4>Reset diário automático + histórico</h4>
+        <p>Toda manhã, suas tarefas são apagadas. Tarefas com 🔁 sobrevivem. O snapshot do dia anterior é salvo no <strong>📅 Histórico</strong> (até 30 dias atrás).</p>
+        <h4>Gemas 💎 e roleta 🎰</h4>
+        <p>Cada tarefa concluída = <strong>+1 gema</strong>. 10 gemas = 1 giro. Limite: <strong>1 giro por dia</strong>. 40 itens pra coletar — cor, textura, chapéu, óculos, acessório.</p>
+        <h4>Streak 🔥</h4>
+        <p>Dias consecutivos completando tudo. Bônus em <code>3</code>, <code>7</code>, <code>14</code> e <code>21</code> dias. Aos <strong>21 dias</strong>: Faixa Habit Master (lendária).</p>
+        <h4>Importar Google Agenda</h4>
+        <p>Use <strong>📥 Agenda</strong> e suba um arquivo <code>.ics</code> exportado do Google Calendar (Configurações → Importar e exportar → Exportar). O app lista os compromissos de hoje pra você converter em tarefas com 1 clique.</p>
         <h4>Privacidade</h4>
-        <p>Tudo é salvo apenas no seu navegador (localStorage). Nada vai pra servidor nenhum. Limpar cookies = perder os dados.</p>
-
-        <p style="margin-top:14px;font-size:12px;color:#7d92b3">💡 Dica: comece editando os exemplos pra refletir SUA realidade. Use o ✎ pra editar, ou clica em <strong>Restaurar exemplos</strong> a qualquer hora pra voltar ao zero.</p>
+        <p>Tudo salvo só no seu navegador (localStorage). Nada vai pra servidor.</p>
       </div>
     </div>
 
@@ -178,56 +77,40 @@
       <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
       <div class="progress-text" id="progressText">0/0 concluídas</div>
     </div>
+    <div id="rewardsBar"></div>
     <div id="sectionsContainer"></div>
+
     <div class="footer">
       <div class="quote">"Se tiver que escolher entre dois sapos, coma logo o mais feio." &mdash; Brian Tracy</div>
       <div class="footer-actions">
-        <button class="btn-secondary" onclick="clearAllTasks()">Limpar tudo</button>
+        <button class="btn-ghost" onclick="openCollection()">🎒 Coleção</button>
+        <button class="btn-ghost" onclick="openHistory()">📅 Histórico</button>
+        <button class="btn-ghost" onclick="clearAllTasks()">Limpar tudo</button>
         <button class="btn-danger" onclick="restoreDefaults()">Restaurar exemplos</button>
       </div>
     </div>
-    <div class="credit">
-      Baseado em <em>Eat That Frog!</em> de Brian Tracy. Código aberto · seus dados ficam só no seu navegador.
-    </div>
+    <div class="credit">Baseado em <em>Eat That Frog!</em> de Brian Tracy. Código aberto · seus dados ficam só no seu navegador.</div>
   </div>
 
+  <!-- TASK MODAL -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
       <h2 id="modalTitle">Nova tarefa</h2>
-      <div class="field">
-        <label>Categoria</label>
-        <select id="m_section"></select>
-        <button class="link-btn" onclick="promptNewSection()">+ Nova categoria</button>
-      </div>
-      <div class="field">
-        <label>Prioridade</label>
+      <div class="field"><label>Categoria</label><select id="m_section"></select><button class="link-btn" onclick="promptNewSection()">+ Nova categoria</button></div>
+      <div class="field"><label>Prioridade</label>
         <select id="m_priority">
-          <option value="A-1">A-1 &mdash; Sapo (faça primeiro)</option>
-          <option value="A-2">A-2 &mdash; Crítica</option>
-          <option value="A-3">A-3 &mdash; Importante</option>
-          <option value="B">B &mdash; Deveria fazer</option>
-          <option value="C">C &mdash; Seria interessante</option>
-          <option value="D">D &mdash; Delegar</option>
+          <option value="A-1">A-1 — Sapo (faça primeiro)</option>
+          <option value="A-2">A-2 — Crítica</option>
+          <option value="A-3">A-3 — Importante</option>
+          <option value="B">B — Deveria fazer</option>
+          <option value="C">C — Seria interessante</option>
+          <option value="D">D — Delegar</option>
         </select>
-        <div class="field-hint">A = consequência séria. B = menor. C = sem impacto real. D = manda pra alguém.</div>
+        <div class="field-hint">A = consequência séria. B = menor. C = sem impacto. D = delegar.</div>
       </div>
-      <div class="field">
-        <label>Tarefa</label>
-        <input type="text" id="m_task" placeholder="O que precisa ser feito" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>Contexto (opcional)</label>
-        <textarea id="m_context" placeholder="Por que importa, prazo, próximo passo..."></textarea>
-      </div>
-      <div class="field">
-        <label class="checkbox-field">
-          <input type="checkbox" id="m_repeat">
-          <span class="checkbox-field-text">
-            🔁 Repetir todos os dias
-            <small>Se marcado, a tarefa NÃO some no reset diário e aparece de novo amanhã (com check zerado).</small>
-          </span>
-        </label>
-      </div>
+      <div class="field"><label>Tarefa</label><input type="text" id="m_task" placeholder="O que precisa ser feito" autocomplete="off"></div>
+      <div class="field"><label>Contexto (opcional)</label><textarea id="m_context" placeholder="Por que importa, prazo, próximo passo..."></textarea></div>
+      <div class="field"><label class="checkbox-field"><input type="checkbox" id="m_repeat"><span class="checkbox-field-text">🔁 Repetir todos os dias<small>Sobrevive ao reset diário, aparece de novo amanhã.</small></span></label></div>
       <div class="modal-footer">
         <button class="btn-danger" id="m_delete" onclick="deleteTaskFromModal()" style="display:none">Excluir</button>
         <div style="display:flex;gap:8px;margin-left:auto">
@@ -238,400 +121,72 @@
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'rotina_priorizada_state_v3';
-    const HELP_KEY = 'rotina_priorizada_help_seen';
-    const PRIORITY_ORDER = { 'A-1': 0, 'A-2': 1, 'A-3': 2, 'B': 3, 'C': 4, 'D': 5 };
+  <!-- COLLECTION MODAL -->
+  <div class="modal-overlay" id="collectionOverlay">
+    <div class="modal collection-modal">
+      <h2>🎒 Coleção do Sapo</h2>
+      <div class="collection-stats" id="collectionStats"></div>
+      <div class="collection-tabs" id="collectionTabs"></div>
+      <div class="collection-grid" id="collectionGrid"></div>
+      <div class="modal-footer"><div></div><div style="display:flex;gap:8px;margin-left:auto">
+        <button class="btn-roulette" id="rouletteBtn" onclick="openRoulette()">🎰 Girar roleta</button>
+        <button class="btn-secondary" onclick="closeCollection()">Fechar</button>
+      </div></div>
+    </div>
+  </div>
 
-    const DEFAULTS = {
-      sections: [
-        { id: 'trabalho', name: 'Trabalho', subtitle: 'carreira, projetos, dinheiro' },
-        { id: 'pessoal',  name: 'Pessoal',  subtitle: 'saúde, família, hábitos' }
-      ],
-      tasks: [
-        { id: 't-1', sectionId: 'trabalho', priority: 'A-1', task: 'Sua tarefa mais difícil de hoje', context: '🐸 O SAPO. A que mais traz resultado se feita — ou mais dor se ignorada. Faça PRIMEIRO, antes de e-mail, antes de redes sociais, antes de qualquer coisa fácil.', repeat: false },
-        { id: 't-2', sectionId: 'trabalho', priority: 'A-2', task: 'Reunião ou prazo crítico do dia', context: 'Importante e com data marcada. Faça depois do sapo.', repeat: false },
-        { id: 't-3', sectionId: 'trabalho', priority: 'B',   task: 'E-mails, mensagens e tarefas administrativas', context: 'Deveria fazer, mas não é crítico. Bloqueia 30-60min em vez de deixar consumir o dia inteiro.', repeat: true },
-        { id: 't-4', sectionId: 'trabalho', priority: 'D',   task: 'Tarefas operacionais que dão pra delegar', context: 'Você não precisa fazer pessoalmente. Delegue, automatize ou contrate alguém.', repeat: false },
-        { id: 'p-1', sectionId: 'pessoal',  priority: 'A-3', task: 'Exercício físico', context: 'Hábito diário. Saúde é a base de tudo — sem ela, nada do resto importa.', repeat: true },
-        { id: 'p-2', sectionId: 'pessoal',  priority: 'B',   task: 'Tempo offline / família', context: 'Hábito diário. Desconectar é tão importante quanto produzir.', repeat: true },
-        { id: 'p-3', sectionId: 'pessoal',  priority: 'C',   task: 'Algo que te dá curiosidade ou prazer', context: 'Sem impacto real, mas alimenta a alma. Faça se sobrar tempo.', repeat: false }
-      ]
-    };
+  <!-- ROULETTE MODAL -->
+  <div class="modal-overlay" id="rouletteOverlay">
+    <div class="modal roulette-modal">
+      <h2>🎰 Roleta de Recompensas</h2>
+      <p style="color:var(--text-secondary);font-size:13px;line-height:1.5" id="rouletteSubtitle">Custa 10 gemas. 1 giro por dia.</p>
+      <div class="roulette-stage" id="rouletteStage">
+        <div class="roulette-pointer"></div>
+        <div class="roulette-track" id="rouletteTrack"></div>
+      </div>
+      <div id="rouletteResult"></div>
+      <div class="modal-footer"><div></div><div style="display:flex;gap:8px;margin-left:auto">
+        <button class="btn-secondary" id="rouletteSpinBtn" onclick="spinRoulette()">Girar! (-10 💎)</button>
+        <button class="btn-secondary" onclick="closeRoulette()">Fechar</button>
+      </div></div>
+    </div>
+  </div>
 
-    function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  <!-- HISTORY MODAL -->
+  <div class="modal-overlay" id="historyOverlay">
+    <div class="modal history-modal">
+      <h2>📅 Histórico de tarefas</h2>
+      <div class="history-tabs">
+        <button class="col-tab active" data-range="1" onclick="switchHistory(1)">Ontem</button>
+        <button class="col-tab" data-range="7" onclick="switchHistory(7)">Últimos 7 dias</button>
+        <button class="col-tab" data-range="30" onclick="switchHistory(30)">Últimos 30 dias</button>
+      </div>
+      <div id="historyContent"></div>
+      <div class="modal-footer"><div></div><div style="display:flex;gap:8px;margin-left:auto">
+        <button class="btn-secondary" onclick="closeHistory()">Fechar</button>
+      </div></div>
+    </div>
+  </div>
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return seedState();
-        const s = JSON.parse(raw);
-        s.tasks = (s.tasks || []).map(t => ({ ...t, repeat: !!t.repeat }));
-        s.lastClearedTasks = s.lastClearedTasks || 0;
+  <!-- CALENDAR IMPORT MODAL -->
+  <div class="modal-overlay" id="calendarOverlay">
+    <div class="modal">
+      <h2>📥 Importar Google Agenda</h2>
+      <p style="color:var(--text-secondary);font-size:13px;line-height:1.5;margin-bottom:14px">
+        No Google Calendar (no computador): <strong>Configurações</strong> → <strong>Importar e exportar</strong> → <strong>Exportar</strong>. Você baixa um <code style="background:var(--bg-input);padding:1px 5px;border-radius:3px;color:var(--amber-glow)">.zip</code> com arquivos <code style="background:var(--bg-input);padding:1px 5px;border-radius:3px;color:var(--amber-glow)">.ics</code>. Descompacta e arrasta um deles aqui.
+      </p>
+      <div class="cal-drop-zone" id="calDropZone" onclick="document.getElementById('icsFile').click()">
+        🗓️ Clique ou arraste seu arquivo <strong>.ics</strong> aqui
+        <input type="file" id="icsFile" accept=".ics,text/calendar" style="display:none" onchange="handleIcsFile(event)">
+      </div>
+      <div id="calEvents"></div>
+      <div class="modal-footer"><div></div><div style="display:flex;gap:8px;margin-left:auto">
+        <button class="btn-secondary" onclick="closeCalendarImport()">Fechar</button>
+      </div></div>
+    </div>
+  </div>
 
-        const today = new Date().toDateString();
-        if (s.date !== today) {
-          const before = s.tasks.length;
-          s.tasks = s.tasks.filter(t => t.repeat);
-          s.lastClearedTasks = before - s.tasks.length;
-          s.checked = {};
-          s.date = today;
-          saveState(s);
-        } else {
-          s.lastClearedTasks = 0;
-        }
-        return s;
-      } catch { return seedState(); }
-    }
-
-    function seedState() {
-      const s = {
-        sections: JSON.parse(JSON.stringify(DEFAULTS.sections)),
-        tasks: JSON.parse(JSON.stringify(DEFAULTS.tasks)),
-        checked: {},
-        date: new Date().toDateString(),
-        lastClearedTasks: 0
-      };
-      saveState(s);
-      return s;
-    }
-
-    function saveState(s) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {} }
-
-    let state = loadState();
-
-    function priorityClass(p) {
-      const map = {'A-1':'A1','A-2':'A2','A-3':'A3','B':'B','C':'C','D':'D'};
-      return 'priority-' + (map[p] || 'C');
-    }
-
-    function tasksForSection(sectionId) {
-      return state.tasks
-        .filter(t => t.sectionId === sectionId)
-        .sort((a, b) => {
-          const pa = PRIORITY_ORDER[a.priority] ?? 99;
-          const pb = PRIORITY_ORDER[b.priority] ?? 99;
-          if (pa !== pb) return pa - pb;
-          const ca = !!state.checked[a.id], cb = !!state.checked[b.id];
-          if (ca !== cb) return ca - cb;
-          return a.id.localeCompare(b.id);
-        });
-    }
-
-    function escapeHtml(s) {
-      return (s ?? '').toString()
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function toggleHelp() {
-      const block = document.getElementById('helpBlock');
-      block.classList.toggle('open');
-      try { localStorage.setItem(HELP_KEY, block.classList.contains('open') ? 'open' : 'closed'); } catch {}
-    }
-
-    function initHelp() {
-      try {
-        const seen = localStorage.getItem(HELP_KEY);
-        if (seen === null) {
-          // Primeira visita: deixa aberto pra explicar o método
-          document.getElementById('helpBlock').classList.add('open');
-        } else if (seen === 'open') {
-          document.getElementById('helpBlock').classList.add('open');
-        }
-      } catch {}
-    }
-
-    function renderResetNotice() {
-      const el = document.getElementById('resetNotice');
-      if (state.lastClearedTasks && state.lastClearedTasks > 0) {
-        el.className = 'reset-notice';
-        el.innerHTML = '☀️ <strong>Bom dia!</strong> Reset automático: ' + state.lastClearedTasks + ' tarefa(s) foram apagadas. As marcadas com 🔁 foram mantidas. Adicione o que vai fazer hoje em <strong>+ Nova tarefa</strong>.';
-      } else {
-        el.className = '';
-        el.innerHTML = '';
-      }
-    }
-
-    function renderSapoBanner() {
-      const banner = document.getElementById('sapoBanner');
-      if (state.tasks.length === 0) {
-        banner.className = 'sapo-banner done';
-        banner.innerHTML = '<div class="sapo-emoji">☀️</div><div><div class="sapo-title">Dia novo, lista limpa</div><div class="sapo-text">O que vai fazer hoje?</div><div class="sapo-context">Clique em <strong>+ Nova tarefa</strong> pra começar. Marque 🔁 nas que se repetem todo dia.</div></div>';
-        return;
-      }
-      const order = ['A-1', 'A-2', 'A-3', 'B', 'C'];
-      let target = null;
-      for (const p of order) {
-        target = state.tasks
-          .filter(t => t.priority === p && !state.checked[t.id])
-          .sort((a, b) => a.id.localeCompare(b.id))[0];
-        if (target) break;
-      }
-      const a1Tasks = state.tasks.filter(t => t.priority === 'A-1');
-      const a1AllDone = a1Tasks.length > 0 && a1Tasks.every(t => state.checked[t.id]);
-
-      if (!target) {
-        banner.className = 'sapo-banner done';
-        banner.innerHTML = '<div class="sapo-emoji">🎯</div><div><div class="sapo-title">Tudo limpo</div><div class="sapo-text">Sem tarefas pendentes</div><div class="sapo-context">Bom trabalho. Hora de descansar ou planejar amanhã.</div></div>';
-        return;
-      }
-      const isSapo = target.priority === 'A-1';
-      const eaten = !isSapo && a1AllDone;
-      const sec = state.sections.find(s => s.id === target.sectionId);
-      const secName = sec ? sec.name : '';
-      banner.className = 'sapo-banner' + (isSapo ? '' : (eaten ? ' done' : ' next'));
-      const emoji = isSapo ? '🐸' : (eaten ? '🐸✅' : '👉');
-      const title = isSapo ? 'Sapo do dia' : (eaten ? 'Sapo comido — próxima tarefa' : 'Próxima tarefa');
-      banner.innerHTML = '<div class="sapo-emoji">' + emoji + '</div><div><div class="sapo-title">' + title + '</div><div class="sapo-text">' + escapeHtml(target.task) + ' <span style="color:#aaa;font-weight:400;font-size:14px">— ' + escapeHtml(secName) + '</span></div><div class="sapo-context">' + escapeHtml(target.context || '') + '</div></div>';
-    }
-
-    function renderSections() {
-      const container = document.getElementById('sectionsContainer');
-      container.innerHTML = state.sections.map(sec => {
-        const items = tasksForSection(sec.id);
-        const subtitle = sec.subtitle ? '<span class="badge">' + escapeHtml(sec.subtitle) + '</span>' : '';
-        const editBtn = '<button class="section-edit" onclick="editSection(\'' + sec.id + '\')" title="Editar categoria">✎</button>';
-        const body = items.length === 0
-          ? '<div class="empty-section">Sem tarefas nesta categoria. Clique em <strong>+ Nova tarefa</strong> pra adicionar.</div>'
-          : '<table>' + items.map(renderRow).join('') + '</table>';
-        return '<div class="section"><div class="section-title"><strong>' + escapeHtml(sec.name) + '</strong> ' + subtitle + editBtn + '</div>' + body + '</div>';
-      }).join('');
-    }
-
-    function renderRow(item) {
-      const isChecked = !!state.checked[item.id];
-      const repeatOn = !!item.repeat;
-      const repeatBadge = repeatOn ? '<span class="repeat-badge" title="Repete todos os dias">🔁 diária</span>' : '';
-      const repeatBtnTitle = repeatOn ? 'Não repetir mais (vai sumir no próximo reset)' : 'Repetir todos os dias';
-      return '<tr class="task-row ' + (isChecked ? 'completed' : '') + '" data-id="' + item.id + '"><td><span class="priority-badge ' + priorityClass(item.priority) + '">' + item.priority + '</span></td><td><div class="task-name">' + escapeHtml(item.task) + repeatBadge + '</div><div class="task-context">' + escapeHtml(item.context || '') + '</div></td><td><span class="checkbox ' + (isChecked ? 'checked' : '') + '" onclick="toggleCheck(\'' + item.id + '\')" role="checkbox" aria-checked="' + isChecked + '"></span><button class="icon-btn ' + (repeatOn ? 'repeat-on' : '') + '" onclick="toggleRepeat(\'' + item.id + '\')" title="' + repeatBtnTitle + '">🔁</button><button class="icon-btn" onclick="openEditTask(\'' + item.id + '\')" title="Editar">✎</button></td></tr>';
-    }
-
-    function toggleCheck(id) {
-      state.checked[id] = !state.checked[id];
-      saveState(state);
-      renderAll();
-    }
-
-    function toggleRepeat(id) {
-      const t = state.tasks.find(x => x.id === id);
-      if (!t) return;
-      t.repeat = !t.repeat;
-      saveState(state);
-      renderAll();
-    }
-
-    function updateProgress() {
-      const total = state.tasks.length;
-      const done = state.tasks.filter(t => state.checked[t.id]).length;
-      const pct = total > 0 ? (done / total * 100) : 0;
-      document.getElementById('progressFill').style.width = pct + '%';
-      document.getElementById('progressText').textContent = done + '/' + total + ' concluídas';
-    }
-
-    function renderAll() {
-      renderResetNotice();
-      renderSapoBanner();
-      renderSections();
-      updateProgress();
-    }
-
-    function resetDay() {
-      if (!confirm('Limpar todos os checks (deixar todas as tarefas como não-feitas)?')) return;
-      state.checked = {};
-      state.date = new Date().toDateString();
-      saveState(state);
-      renderAll();
-    }
-
-    function clearAllTasks() {
-      if (!confirm('Apagar TODAS as tarefas? (As categorias serão mantidas.)')) return;
-      state.tasks = [];
-      state.checked = {};
-      saveState(state);
-      renderAll();
-    }
-
-    function restoreDefaults() {
-      if (!confirm('Restaurar exemplos? Isso vai apagar suas tarefas e categorias customizadas e voltar à lista de exemplos.')) return;
-      state = seedState();
-      renderAll();
-    }
-
-    function editSection(sectionId) {
-      const sec = state.sections.find(s => s.id === sectionId);
-      if (!sec) return;
-      const newName = prompt('Nome da categoria:', sec.name);
-      if (newName === null) return;
-      if (!newName.trim()) {
-        if (confirm('Nome vazio — quer EXCLUIR esta categoria? Todas as tarefas dela também serão apagadas.')) {
-          state.tasks = state.tasks.filter(t => t.sectionId !== sectionId);
-          state.sections = state.sections.filter(s => s.id !== sectionId);
-          saveState(state);
-          renderAll();
-        }
-        return;
-      }
-      const newSubtitle = prompt('Subtítulo (opcional):', sec.subtitle || '');
-      sec.name = newName.trim();
-      sec.subtitle = (newSubtitle || '').trim();
-      saveState(state);
-      renderAll();
-    }
-
-    let editingId = null;
-
-    function fillSectionsSelect() {
-      const sel = document.getElementById('m_section');
-      sel.innerHTML = state.sections
-        .map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + '</option>')
-        .join('');
-    }
-
-    function openAddTask() {
-      if (state.sections.length === 0) {
-        alert('Você não tem nenhuma categoria. Clique em "+ Nova categoria" no modal pra criar uma.');
-      }
-      editingId = null;
-      fillSectionsSelect();
-      document.getElementById('modalTitle').textContent = 'Nova tarefa';
-      document.getElementById('m_priority').value = 'A-1';
-      document.getElementById('m_task').value = '';
-      document.getElementById('m_context').value = '';
-      document.getElementById('m_repeat').checked = false;
-      document.getElementById('m_delete').style.display = 'none';
-      document.getElementById('modalOverlay').classList.add('open');
-      setTimeout(() => document.getElementById('m_task').focus(), 50);
-    }
-
-    function openEditTask(id) {
-      const t = state.tasks.find(x => x.id === id);
-      if (!t) return;
-      editingId = id;
-      fillSectionsSelect();
-      document.getElementById('modalTitle').textContent = 'Editar tarefa';
-      document.getElementById('m_section').value = t.sectionId;
-      document.getElementById('m_priority').value = t.priority;
-      document.getElementById('m_task').value = t.task;
-      document.getElementById('m_context').value = t.context || '';
-      document.getElementById('m_repeat').checked = !!t.repeat;
-      document.getElementById('m_delete').style.display = '';
-      document.getElementById('modalOverlay').classList.add('open');
-      setTimeout(() => document.getElementById('m_task').focus(), 50);
-    }
-
-    function closeModal() {
-      document.getElementById('modalOverlay').classList.remove('open');
-      editingId = null;
-    }
-
-    function saveTask() {
-      const sectionId = document.getElementById('m_section').value;
-      const priority = document.getElementById('m_priority').value;
-      const taskText = document.getElementById('m_task').value.trim();
-      const context = document.getElementById('m_context').value.trim();
-      const repeat = document.getElementById('m_repeat').checked;
-      if (!taskText) { alert('Coloca um nome pra tarefa.'); return; }
-      if (!state.sections.find(s => s.id === sectionId)) { alert('Categoria inválida.'); return; }
-      if (editingId) {
-        const t = state.tasks.find(x => x.id === editingId);
-        if (t) { t.sectionId = sectionId; t.priority = priority; t.task = taskText; t.context = context; t.repeat = repeat; }
-      } else {
-        state.tasks.push({ id: newId(), sectionId, priority, task: taskText, context, repeat });
-      }
-      saveState(state);
-      closeModal();
-      renderAll();
-    }
-
-    function deleteTaskFromModal() {
-      if (!editingId) return;
-      if (!confirm('Excluir esta tarefa?')) return;
-      state.tasks = state.tasks.filter(t => t.id !== editingId);
-      delete state.checked[editingId];
-      saveState(state);
-      closeModal();
-      renderAll();
-    }
-
-    function promptNewSection() {
-      const name = prompt('Nome da nova categoria:');
-      if (!name || !name.trim()) return;
-      const subtitle = prompt('Subtítulo (opcional, contexto curto):') || '';
-      const sec = { id: 'cat-' + newId(), name: name.trim(), subtitle: subtitle.trim() };
-      state.sections.push(sec);
-      saveState(state);
-      fillSectionsSelect();
-      document.getElementById('m_section').value = sec.id;
-    }
-
-    document.getElementById('modalOverlay').addEventListener('click', (e) => {
-      if (e.target.id === 'modalOverlay') closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && document.getElementById('modalOverlay').classList.contains('open')) {
-        saveTask();
-      }
-    });
-
-    function updateDate() {
-      const d = new Date();
-      const days = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
-      const months = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-      document.getElementById('dateDisplay').textContent = days[d.getDay()] + ', ' + d.getDate() + ' de ' + months[d.getMonth()] + ' de ' + d.getFullYear();
-    }
-
-    initHelp();
-    updateDate();
-    renderAll();
-
-    // ===== PWA: service worker + botão de instalar =====
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
-    }
-
-    let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const btn = document.getElementById('installBtn');
-      if (btn) btn.style.display = '';
-    });
-
-    function installApp() {
-      if (!deferredInstallPrompt) {
-        // iOS Safari (não suporta beforeinstallprompt) — instrução manual
-        alert('Pra instalar:\n\n• iPhone (Safari): toque no botão Compartilhar (□↑) → "Adicionar à Tela de Início".\n• Android (Chrome): menu ⋮ → "Instalar aplicativo" ou "Adicionar à tela inicial".\n• Desktop (Chrome/Edge): ícone de instalar na barra de endereço, ou menu → Instalar.');
-        return;
-      }
-      deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.finally(() => {
-        deferredInstallPrompt = null;
-        const btn = document.getElementById('installBtn');
-        if (btn) btn.style.display = 'none';
-      });
-    }
-
-    window.addEventListener('appinstalled', () => {
-      const btn = document.getElementById('installBtn');
-      if (btn) btn.style.display = 'none';
-    });
-
-    // Mostra o botão também em iOS Safari (que não dispara beforeinstallprompt)
-    (function showInstallOnIOS() {
-      const ua = navigator.userAgent;
-      const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-      if (isIOS && !isStandalone) {
-        const btn = document.getElementById('installBtn');
-        if (btn) btn.style.display = '';
-      }
-    })();
-  </script>
+  <script src="frog-items.js"></script>
+  <script src="rotina.js"></script>
 </body>
 </html>
