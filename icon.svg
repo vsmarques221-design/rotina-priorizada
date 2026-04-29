@@ -1,0 +1,33 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background: dark green rounded square -->
+  <rect width="512" height="512" rx="96" ry="96" fill="#14321f"/>
+
+  <!-- Body -->
+  <path d="M 110 290 Q 110 210 256 210 Q 402 210 402 290 L 402 380 Q 402 462 256 462 Q 110 462 110 380 Z" fill="#4ade80"/>
+
+  <!-- Belly highlight -->
+  <ellipse cx="256" cy="380" rx="100" ry="55" fill="#86efac" opacity="0.55"/>
+
+  <!-- Eye bumps -->
+  <circle cx="170" cy="178" r="74" fill="#4ade80"/>
+  <circle cx="342" cy="178" r="74" fill="#4ade80"/>
+
+  <!-- Eye whites -->
+  <circle cx="170" cy="178" r="52" fill="#ffffff"/>
+  <circle cx="342" cy="178" r="52" fill="#ffffff"/>
+
+  <!-- Pupils -->
+  <circle cx="172" cy="186" r="24" fill="#0a0a0a"/>
+  <circle cx="344" cy="186" r="24" fill="#0a0a0a"/>
+
+  <!-- Eye shine -->
+  <circle cx="181" cy="176" r="10" fill="#ffffff"/>
+  <circle cx="353" cy="176" r="10" fill="#ffffff"/>
+
+  <!-- Smile -->
+  <path d="M 178 340 Q 256 408 334 340" stroke="#0a0a0a" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="128" cy="346" rx="20" ry="13" fill="#fb7185" opacity="0.45"/>
+  <ellipse cx="384" cy="346" rx="20" ry="13" fill="#fb7185" opacity="0.45"/>
+</svg>
